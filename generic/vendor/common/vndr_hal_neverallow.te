@@ -71,12 +71,37 @@ neverallow {
   userdebug_or_eng(` -vendor_wifimyftmsvc')
 } domain:{ tcp_socket udp_socket rawip_socket } *;
 
+# Keep the execution restriction for every target except the two system
+# binaries granted by the platform domain rule for system(3) and popen(3).
 neverallow {
   vendor_halserverdomain
   - vendor_qtidataservices_app
   - vendor_cacertservice_app
   - vendor_hal_featuremanager_qti
   userdebug_or_eng(` -vendor_wifimyftmsvc')
-} { file_type fs_type }:file execute_no_trans;
+} { file_type fs_type -shell_exec -toolbox_exec }:file execute_no_trans;
+
+# Require review before additional HALs inherit the platform exception.
+neverallow {
+  vendor_halserverdomain
+  -vendor_qtidataservices_app
+  -vendor_cacertservice_app
+  -vendor_hal_featuremanager_qti
+  userdebug_or_eng(`-vendor_wifimyftmsvc')
+  -vendor_cnd
+  -vendor_dpmd_vndr
+  -vendor_fstman
+  -vendor_hal_dpmQmiMgr
+  -vendor_hal_imsrtp
+  -vendor_ims_dcservice
+  -vendor_ims_service
+  -vendor_qms
+  -vendor_qvrd_vndr
+  -vendor_sxrd_vndr
+  -vendor_wifidisplayhalservice_qti
+  -vendor_wigignpt
+  userdebug_or_eng(`-vendor_qtiloopback_native')
+} { shell_exec toolbox_exec }:file execute_no_trans;
+
 neverallow { domain -init } vendor_halserverdomain:process transition;
 neverallow *  { vendor_halserverdomain - vendor_qtidataservices_app - vendor_cacertservice_app }:process dyntransition;
