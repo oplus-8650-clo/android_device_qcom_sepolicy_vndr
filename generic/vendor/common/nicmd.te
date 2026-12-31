@@ -59,8 +59,6 @@ allow vendor_nicmd vendor_sysfs_data:file r_file_perms;
 wakelock_use(vendor_nicmd)
 
 #Allow netutils usage
-domain_auto_trans(vendor_nicmd, netutils_wrapper_exec, netutils_wrapper)
-
 use_netutils(vendor_nicmd)
 
 #Allow diag logging
