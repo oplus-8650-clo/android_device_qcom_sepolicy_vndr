@@ -28,3 +28,8 @@
 attribute vendor_qmcs_file_type;
 # vendor halserver
 attribute vendor_halserverdomain;
+
+# Bluetooth Find My Device
+attribute vendor_hal_bluetooth_fmd;
+attribute vendor_hal_bluetooth_fmd_client;
+attribute vendor_hal_bluetooth_fmd_server;
